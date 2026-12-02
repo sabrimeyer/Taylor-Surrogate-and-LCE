@@ -65,14 +65,14 @@ For independent Gaussian or uniform parameter initialization with scale $\sigma$
 For example, under the assumptions of Theorem 2 (including a suitable random Pauli observable with a constant-scaling coefficient), choosing
 
 $$
-\sigma=\mathcal O\!\left(\|H\|^{-1}D^{-(1+\delta)/2}\right),
+\sigma=\mathcal O\left(\|H\|^{-1}D^{-(1+\delta)/2}\right),
 \qquad \delta>0,
 $$
 
 yields, with the stated high probability over observables,
 
 $$
-\mathbb E_\theta\!\left[\|\nabla_\theta\widetilde C(\theta)\|_2^2\right]
+\mathbb E_\theta\left[\|\nabla_\theta\widetilde C(\theta)\|_2^2\right]
 \geq \mathbb E_\theta\!\left[(\partial_{\theta_k}\widetilde C(\theta))^2\right]
 =\Omega(1).
 $$
