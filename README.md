@@ -9,24 +9,85 @@ Sabri Meyer, Francesco Scala, Francesco Tacchino, and Aurélien Lucchi.
 
 ## Research overview
 
-Variational quantum algorithms face two connected challenges: vanishing gradients as the system grows and the question of whether trainable quantum models can offer computational benefits over classical simulation. This work studies the relationship between gradient scalability and the resource requirements of classical approximations.
+Can a variational quantum model retain useful gradients as its size increases, without becoming efficiently simulable by a classical surrogate? We study this question through the Taylor expansion of its cost landscape.
 
-- **Taylor surrogate:** local Taylor expansions around efficiently simulable Clifford circuits construct tractable patches of quantum cost landscapes. The analysis characterizes a transition from polynomial to superpolynomial resource scaling of the surrogate as the size of the initialization region increases.
-- **Linear Clifford Encoder (LCE):** a circuit transformation with rigorous constant-scaling gradient statistics in specified near-Clifford landscape regions. The experiments investigate gradient scaling and optimization with and without LCE.
+Let $U(\theta)$ be a parameterized quantum circuit on $N$ qubits with $D$ parameters, composed of Clifford gates and single-qubit Pauli rotations, and let $H=\sum_{i\in\mathcal I}c_iP_i$ be a Pauli-decomposed observable. Its cost is
 
-The complexity results concern the analyzed surrogate framework and regimes; they do not prove hardness against every classical algorithm or establish quantum advantage.
+$$
+C(\theta)=\langle 0|U(\theta)^\dagger H U(\theta)|0\rangle.
+$$
 
-## Selected numerical illustrations
+We assume that $U(0)$ is a Clifford circuit. All figures below are original archived notebook outputs, not newly generated results.
 
-The following figures are copied from the archived notebook outputs, not regenerated or modified for this repository update.
+### 1. Taylor surrogate: classical simulation near Clifford circuits
+
+We approximate the cost around the Clifford point by a multivariate Taylor polynomial,
+
+$$
+C_m(\theta)=\sum_{\|\alpha\|_1<m}
+(D_\theta^\alpha C)(0)\frac{\theta^\alpha}{\alpha!},
+$$
+
+where $m$ is the truncation threshold and $\alpha$ is a multi-index. Higher-order parameter shifts express the coefficients in terms of Clifford-circuit expectations, which can be evaluated using the Gottesman–Knill theorem. This allows classical approximation even for deep circuits in sufficiently small near-Clifford patches.
+
+For fixed $m$, the surrogate has polynomial resource scaling in $D$ (for a polynomial-size Pauli decomposition). The required truncation threshold depends on the target accuracy and the distance from the Clifford point. Characterizing this dependence reveals where the Taylor framework transitions to superpolynomial complexity.
+
+| Minimalistic hardware-efficient ansatz (mHEA) | Full hardware-efficient ansatz (fHEA) |
+| :---: | :---: |
+| ![Taylor surrogate simulation time, mHEA](figures/taylor-runtime-mhea.png) | ![Taylor surrogate simulation time, fHEA](figures/taylor-runtime-fhea.png) |
+
+**Figure 1 — Simulation time.** Wall-clock time versus number of qubits for truncation thresholds $m=1,2,3,4$, compared with naive simulation (black). Dashed curves indicate rescaled theoretical runtime scaling. Both axes are logarithmic; timings are hardware-dependent. These are the archived plots corresponding to Fig. 9 of the paper. [Benchmarking notebook](code_benchmarking.ipynb).
+
+### 2. Linear Clifford Encoder (LCE): engineering gradients
+
+The same efficiently computable Taylor coefficients also encode the local geometry of the quantum cost landscape. LCE modifies the ansatz by inserting two classically constructed Clifford operators:
+
+$$
+\widetilde U(\theta)=\widetilde Q\,U(\theta)\,Q.
+$$
+
+Here $Q$ changes the initial stabilizer state, while $\widetilde Q$ changes the observable's basis. The operators are selected to control a linear Taylor coefficient of the transformed cost $\widetilde C$. For a single Pauli observable $H=P$, a chosen direction $k$ can be made to satisfy
+
+$$
+\big|\partial_{\theta_k}\widetilde C(0)\big|=1.
+$$
+
+The Taylor analysis then extends this local statement to sufficiently small initialization patches.
 
 ![LCE landscape geometry](figures/lce-landscape.png)
 
-*Landscape geometry experiment: see [code_LCE-geometry.ipynb](code_LCE-geometry.ipynb).*
+**Figure 2 — Reshaping the cost landscape.** The original (left) and LCE-transformed (right) loss are shown along the encoded parameter direction and averaged over the other coordinate directions. The transformation engineers a nonvanishing slope at the Clifford initialization. [Geometry notebook](code_LCE-geometry.ipynb).
+
+### 3. Connecting computational complexity and gradient scalability
+
+For independent Gaussian or uniform parameter initialization with scale $\sigma$, the patch size controls both the simulation cost and the gradient statistics. The Taylor analysis gives, for a selected gradient direction, a correction of order $\|H\|^2 D\sigma^2$ to its squared derivative at the origin.
+
+For example, under the assumptions of Theorem 2 (including a suitable random Pauli observable with a constant-scaling coefficient), choosing
+
+$$
+\sigma=\mathcal O\!\left(\|H\|^{-1}D^{-(1+\delta)/2}\right),
+\qquad \delta>0,
+$$
+
+yields, with the stated high probability over observables,
+
+$$
+\mathbb E_\theta\!\left[\|\nabla_\theta\widetilde C(\theta)\|_2^2\right]
+\geq \mathbb E_\theta\!\left[(\partial_{\theta_k}\widetilde C(\theta))^2\right]
+=\Omega(1).
+$$
+
+For bounded $\|H\|$, the Taylor surrogate also admits polynomial-time simulation on patches of scale $\sigma=\mathcal O(D^{-1/2})$ under the mean-squared error assumptions in Theorem 4. As the patch grows beyond this scale, the worst-case Taylor analysis identifies regimes requiring superpolynomial resources.
+
+![Taylor truncation threshold across patch sizes](figures/taylor-truncation-scaling.png)
+
+**Figure 3 — Complexity transition.** Worst-case truncation-threshold analysis versus qubit number for different initialization scales. The red band spans $\sigma=D^{-1}$ to $D^{-1/2}$; the blue band extends from $D^{-1/2}$ to $D^{-1/3}$. Increasing patch size increases the required truncation threshold and can drive the surrogate beyond polynomial resource scaling. [Benchmarking notebook](code_benchmarking.ipynb).
 
 ![Gradient scaling across landscape patches](figures/gradient-scaling.png)
 
-*Gradient-norm benchmarking on near-Clifford patches: see [code_trainability.ipynb](code_trainability.ipynb).*
+**Figure 4 — Gradient scalability across the same patch scales.** Sample mean gradient norms versus qubit number, without LCE (top) and with LCE (bottom), for several choices of $\sigma$. The red band denotes small patches; the blue band highlights larger patches near the computational transition. The numerical results suggest that useful gradients may persist beyond the efficiently simulable regime.
+
+**Scope of the result:** constant-scaling gradients in sufficiently small patches are proved under the stated assumptions. Polynomially decaying gradients in superpolynomially complex transition patches remain an empirical observation and conjecture, not a proven guarantee of quantum advantage or a lower bound against every classical simulation algorithm. See Eqs. (10), (12), Theorems 1–4 and Fig. 1 in the [paper](https://arxiv.org/abs/2507.06344).
 
 ## Explore the experiments
 

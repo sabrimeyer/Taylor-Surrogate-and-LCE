@@ -25,3 +25,7 @@ The previous audit suspected a missing underscore in the exact VQE learning-rate
 - Run representative archived plotting cells and reduced-size simulation smoke tests; record environment versions and runtime. Do not change the original experimental parameters merely to make a full run faster.
 - Decide separately whether to adopt a software license. No license is added by this change.
 - Preserve original notebook and data paths to avoid breaking links to the published artifact. No default-branch merge without author approval.
+
+## README mathematical overview update
+
+The original runtime panels and truncation-threshold plot were copied directly from the benchmarking notebook outputs. The captions and equations were checked against the plotting cells and the paper (arXiv:2507.06344v3, Eqs. 10 and 12, Theorems 1–4, Figs. 1, 3 and 9). No experiments were rerun or numerical source/data changed for this update.
