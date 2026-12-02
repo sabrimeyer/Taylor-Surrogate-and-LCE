@@ -43,7 +43,7 @@ For fixed $m$, the surrogate has polynomial resource scaling in $D$ (for a polyn
 The same efficiently computable Taylor coefficients also encode the local geometry of the quantum cost landscape. LCE modifies the ansatz by inserting two classically constructed Clifford operators:
 
 $$
-\widetilde U(\theta)=\widetilde Q\,U(\theta)\,Q.
+\widetilde U(\theta)=\widetilde QU(\theta)Q.
 $$
 
 Here $Q$ changes the initial stabilizer state, while $\widetilde Q$ changes the observable's basis. The operators are selected to control a linear Taylor coefficient of the transformed cost $\widetilde C$. For a single Pauli observable $H=P$, a chosen direction $k$ can be made to satisfy
