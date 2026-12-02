@@ -1,0 +1,12 @@
+# Candidate legacy environment for Python 3.11; not the original lockfile.
+# Full dependency installation and execution still require validation.
+numpy==1.26.4
+scipy==1.13.1
+matplotlib==3.9.2
+qiskit==1.2.4
+qiskit-algorithms==0.3.1
+qiskit-aer==0.15.1
+pylatexenc==2.10
+jupyterlab>=4,<5
+ipykernel>=6,<7
+nbformat>=5,<6
