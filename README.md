@@ -57,7 +57,7 @@ python -m jupyter lab
 
 On Windows, activate the environment with `.venv\Scripts\activate`.
 
-The dependency file specifies a candidate legacy-compatible environment, **not a recovered original lockfile or a fully tested environment**. See [reproduction notes](docs/reproducing.md) for status and limitations.
+The dependency file specifies a candidate legacy-compatible environment, **not a recovered original lockfile or a fully tested environment**. See [reproduction notes](docs/reproducing.md) and the [verification report](docs/verification.md) for status and limitations.
 
 For a lightweight starting point, open the patch-size notebook (NumPy and Matplotlib only). For the remaining notebooks, inspect the saved outputs or use the archived data to reproduce plotting cells without repeating all expensive simulation runs.
 
@@ -75,7 +75,7 @@ Please cite the published article if referring to this work. Machine-readable ci
 
 ```bibtex
 @article{Meyer2026Gradient,
-  author = {Meyer, Sabri and Scala, Francesco and Tacchino, Francesco and Lucchi, Aur{\\'e}lien},
+  author = {Meyer, Sabri and Scala, Francesco and Tacchino, Francesco and Lucchi, Aur{\'e}lien},
   title = {Gradient scalability and Taylor surrogation of quantum cost landscapes},
   journal = {Physical Review Research},
   volume = {8},

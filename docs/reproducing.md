@@ -24,3 +24,5 @@ Python 3.11.9 is recorded in the notebooks. Qiskit 1.x and compatible Algorithms
 ## Scientific safeguards
 
 No experimental parameter sweeps, random seeds, mathematical algorithms or archived data are intentionally changed in this portfolio cleanup. The selected figures in figures/ are existing PNG notebook outputs; they are not newly computed evidence. See the published article for assumptions and interpretation.
+
+See [verification report](verification.md) for the checks performed during this cleanup and what remains untested.
