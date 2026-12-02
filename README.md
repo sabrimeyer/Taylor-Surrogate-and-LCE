@@ -81,11 +81,11 @@ For bounded $\|H\|$, the Taylor surrogate also admits polynomial-time simulation
 
 ![Taylor truncation threshold across patch sizes](figures/taylor-truncation-scaling.png)
 
-**Figure 3 — Complexity transition.** Worst-case truncation-threshold analysis versus qubit number for different initialization scales. The red band spans $\sigma=D^{-1}$ to $D^{-1/2}$; the blue band extends from $D^{-1/2}$ to $D^{-1/3}$. Increasing patch size increases the required truncation threshold and can drive the surrogate beyond polynomial resource scaling. [Benchmarking notebook](code_benchmarking.ipynb).
+**Figure 3 — Complexity transition.** Worst-case truncation-threshold analysis versus qubit number for different initialization scales. The red band spans the classically tractable patch $\sigma=D^{-1}$ to $D^{-1/2}$; the blue band extends from $D^{-1/2}$ to $D^{-1/3}$. Increasing patch size increases the required truncation threshold and can drive the surrogate beyond polynomial resource scaling. [Benchmarking notebook](code_benchmarking.ipynb).
 
 ![Gradient scaling across landscape patches](figures/gradient-scaling.png)
 
-**Figure 4 — Gradient scalability across the same patch scales.** Sample mean gradient norms versus qubit number, without LCE (top) and with LCE (bottom), for several choices of $\sigma$. The red band denotes small patches; the blue band highlights larger patches near the computational transition. The numerical results suggest that useful gradients may persist beyond the efficiently simulable regime.
+**Figure 4 — Gradient scalability across the same patch scales.** Sample mean gradient norms versus qubit number, without LCE (top) and with LCE (bottom), for several choices of $\sigma$. The red band again denotes small, classically tractable landscape patches; the blue band highlights larger patches near the computational transition. The numerical results suggest that useful gradients may persist beyond the efficiently simulable regime.
 
 **Scope of the result:** constant-scaling gradients in sufficiently small patches are proved under the stated assumptions. Polynomially decaying gradients in superpolynomially complex transition patches remain an empirical observation and conjecture, not a proven guarantee of quantum advantage or a lower bound against every classical simulation algorithm. See Eqs. (10), (12), Theorems 1–4 and Fig. 1 in the [paper](https://arxiv.org/abs/2507.06344).
 
