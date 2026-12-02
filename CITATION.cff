@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use this research, please cite the published article."
+title: "Taylor Surrogate and Linear Clifford Encoder (LCE)"
+authors:
+  - family-names: Meyer
+    given-names: Sabri
+  - family-names: Scala
+    given-names: Francesco
+  - family-names: Tacchino
+    given-names: Francesco
+  - family-names: Lucchi
+    given-names: Aurélien
+repository-code: "https://github.com/sabrimeyer/Taylor-Surrogate-and-LCE"
+preferred-citation:
+  type: article
+  title: "Gradient scalability and Taylor surrogation of quantum cost landscapes"
+  authors:
+    - family-names: Meyer
+      given-names: Sabri
+    - family-names: Scala
+      given-names: Francesco
+    - family-names: Tacchino
+      given-names: Francesco
+    - family-names: Lucchi
+      given-names: Aurélien
+  journal: "Physical Review Research"
+  volume: 8
+  start: "023325"
+  year: 2026
+  doi: "10.1103/l9bp-dccf"
